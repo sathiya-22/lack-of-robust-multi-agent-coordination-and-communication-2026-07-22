@@ -20,6 +20,8 @@ class MessageBroker:
 
     def send_message(self, message: Message):
         """Adds a message to the broker's queue for delivery."""
+        if not message.sender_id in self._agents:
+            raise ValueError(f"Sender agent with ID '{message.sender_id}' is not registered.")
         self._message_queue.append(message)
         print(f"Broker: Message from '{message.sender_id}' to '{message.receiver_id}' on topic '{message.topic}' queued.")
 

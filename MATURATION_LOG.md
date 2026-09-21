@@ -1,0 +1,1 @@
+- 2026-09-21: Added input validation to `MessageBroker.send_message` to ensure the sender agent is registered.
